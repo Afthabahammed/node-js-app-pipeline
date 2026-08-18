@@ -64,7 +64,7 @@ pipeline {
 
     stage('Build and Push Docker Image') {
       environment {
-        DOCKER_IMAGE = "ajilash25/ultimate-cicd:${BUILD_NUMBER}"
+        DOCKER_IMAGE = "afthab12/ultimate-cicd:${BUILD_NUMBER}"
       }
 
       steps {
@@ -87,7 +87,7 @@ pipeline {
     stage('Update Deployment File') {
       environment {
         GIT_REPO_NAME = "node-js-app-pipeline"
-        GIT_USER_NAME = "Ajilash25"
+        GIT_USER_NAME = "Afthabahammed"
       }
 
       steps {
@@ -105,10 +105,10 @@ pipeline {
 
             cd repo-temp
 
-            git config user.email "ajilashedward25@gmail.com"
+            git config user.email "afthabvadassery@gmail.com"
             git config user.name "${GIT_USER_NAME}"
 
-            sed -i "s|image: .*|image: ajilash25/ultimate-cicd:${BUILD_NUMBER}|g" node-app-manifests/deployment.yml
+            sed -i "s|image: .*|image: afthab12/ultimate-cicd:${BUILD_NUMBER}|g" node-app-manifests/deployment.yml
 
             git add node-app-manifests/deployment.yml
 
